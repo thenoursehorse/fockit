@@ -50,6 +50,15 @@ dev = [
   "ruff",
   "scipy-stubs",
 ]
+docs = [
+  "ipykernel",
+  "matplotlib",
+  "myst-nb",
+  "myst-parser[linkify]",
+  "sphinx",
+  "sphinx-copybutton",
+  "sphinx-immaterial",
+]
 
 [tool.pytest]
 minversion = "9.0"

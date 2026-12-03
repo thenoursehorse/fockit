@@ -2,6 +2,10 @@
 
 Copyright (C) 2026 H. L. Nourse
 
+Documentation at [https://thenoursehorse.github.io/fockit](https://thenoursehorse.github.io/fockit)
+
+<!-- INDEX-START -->
+
 ## What is fockit?
 
 Build many-body models, write your own operator algebras, and test algorithms
@@ -14,15 +18,13 @@ Particles must have abelian statistics.
 
 ## Where to start?
 
-The example below builds a model and solves it; the sections after it add your
-own algebra and open systems. More examples are in `examples/` and in the tests:
+To learn fockit, start with the
+[tutorials](https://thenoursehorse.github.io/fockit/tutorials/hubbard_dimer.html).
+To get a specific job done, see the
+[how-to guides](https://thenoursehorse.github.io/fockit/how-to/lattice_models.html).
+Complete scripts are in `examples/`.
 
-- `tests/algebra/` for the operator algebra.
-- `tests/hilbert/` for Hilbert spaces and matrices; `test_symmetries.py` there
-  for symmetry sectors (momentum, reflection, spin flip, spin inversion,
-  particle-hole, point groups).
-- `tests/solve/` for the solvers.
-- `examples/lindblad.py` for open systems, with weak and strong symmetries.
+<!-- INDEX-END -->
 
 ## Example
 
@@ -146,6 +148,8 @@ like dephasing, also conserve `left(N)` and `right(N)` separately (a strong
 symmetry). `expm_multiply_evolve(1j * L, rho, times)` evolves rho in time, and
 `density_matrix` turns the vector back into a matrix.
 
+<!-- INSTALL-START -->
+
 ## Dependencies
 
 - [python](https://www.python.org/) version `>= 3.14`
@@ -154,20 +158,29 @@ symmetry). `expm_multiply_evolve(1j * L, rho, times)` evolves rho in time, and
 
 ## Installation
 
-Clone source
+```shell
+pip install fockit
+```
+
+or, in a [uv](https://docs.astral.sh/uv) project
+
+```shell
+uv add fockit
+```
+
+Use `fockit[sympy]` for symbolic coefficients.
+
+### From source
 
 ```shell
 git clone https://github.com/thenoursehorse/fockit
 cd fockit
-```
-
-Install with [uv](https://docs.astral.sh/uv)
-
-```shell
 uv sync
 ```
 
 Add `--extra sympy` for symbolic coefficients.
+
+<!-- INSTALL-END -->
 
 ## Tests
 
@@ -182,6 +195,26 @@ After installing as for the tests, set up the pre-commit hooks:
 
 ```shell
 uv run pre-commit install
+```
+
+## Documentation
+
+Install the documentation dependencies:
+
+```shell
+uv sync --extra sympy --group docs
+```
+
+Build the documentation once, into `docs/_build`:
+
+```shell
+uv run sphinx-build docs docs/_build
+```
+
+Or preview it at http://127.0.0.1:8000, rebuilding as you edit:
+
+```shell
+uv run --with sphinx-autobuild sphinx-autobuild docs docs/_build
 ```
 
 ## AI use

@@ -49,6 +49,50 @@ jobs:
           CHANGELOG: ${{ steps.tag_version.outputs.changelog }}
         run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Release $TAG" --notes "$CHANGELOG"
 
+  build-docs:
+    name: Build docs
+    needs: [bump-version]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+
+      - name: Install fockit and docs dependencies
+        run: uv sync --locked --no-dev --group docs --extra sympy
+
+      - name: Build docs
+        run: uv run sphinx-build -b html -n -T -W --keep-going docs docs/_build
+
+      - name: Upload docs artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: docs/_build
+
+  deploy-docs:
+    name: Deploy docs
+    needs: [build-docs]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write  # deploy to GitHub Pages
+      id-token: write  # OIDC token required by deploy-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
   dist:
     name: Build package
     needs: [bump-version]
